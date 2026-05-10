@@ -1,0 +1,22 @@
+name: Pipeline de Gorvernança de Dados
+
+on: [push] # Isso diz: "Toda vez que eu subir código, rode isso"
+
+jobs:
+  verificacão:
+  runs-on: ubuntu-lastest # Vai rodar em um servidor Linux na nuvem
+
+  steps:
+    - name: Baixando o código do repositório
+      uses: actions/checkout@v3
+
+    - name: Configurando o python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+      
+    - name: Instalando dependências (Pandas e SQLite)
+      run: pip install Pandas
+
+    - name: Executando o Teste de Gorvernança
+      run: python teste_qualidade.py # O coração do seu CI/CD
